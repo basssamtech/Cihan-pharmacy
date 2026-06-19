@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cihan Pharmacy Portal | Bassam Tech</title>
+    <style>
+	.header-logo {
+    display: block;
+    margin: 0 auto 20px auto; 
+    max-width: 150px;         
+    height: auto;             
+    border-radius: 50%;
+}
+
+
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;700&display=swap');
+        :root {
+            --primary-color: #2c3b24;    
+            --accent-color: #bfa37a;     
+            --bg-color: #f8faf7;         
+            --card-bg: #ffffff;
+            --text-color: #1e241b;
+            --muted-text: #535e4f;
+            --danger-color: #b83232;
+            --info-color: #1a446c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 40px 20px;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 65px 30px;
+            background: linear-gradient(135deg, #1b2616, var(--primary-color));
+            color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(44, 59, 36, 0.15);
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            font-weight: 300;
+            font-size: 1.35rem;
+            color: #d1dad0;
+            margin-bottom: 20px;
+        }
+
+        .developer-badge {
+            display: inline-block;
+            background-color: rgba(191, 163, 122, 0.25);
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 8px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: -35px auto 60px auto;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 22px 35px;
+            border: 2px solid #d2dad0;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            outline: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 12px 35px rgba(44, 59, 36, 0.2);
+        }
+
+        .accordion-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .organ-group {
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            border: 1px solid #e2e8e1;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+            transition: all 0.3s ease;
+        }
+
+        .organ-group.active {
+            border-color: var(--accent-color);
+            box-shadow: 0 6px 25px rgba(44, 59, 36, 0.08);
+        }
+
+        .organ-header {
+            background-color: #ffffff;
+            padding: 28px 30px;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            border-right: 6px solid var(--primary-color);
+        }
+
+        .organ-header:hover {
+            background-color: #f5f8f4;
+        }
+
+        .organ-header::after {
+            content: "▼";
+            font-size: 1rem;
+            color: var(--accent-color);
+            transition: transform 0.3s;
+        }
+
+        .organ-group.active .organ-header::after {
+            transform: rotate(180deg);
+        }
+
+        .organ-content {
+            display: none;
+            background-color: #ffffff;
+            border-top: 1px solid #f0f4f0;
+        }
+
+        .organ-group.active .organ-content {
+            display: block;
+        }
+
+        .content-body {
+            padding: 40px;
+        }
+
+        .organ-overview {
+            background-color: #f4f7f3;
+            border-right: 5px solid var(--info-color);
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin-bottom: 35px;
+            font-size: 1.05rem;
+            color: #1e2a1a;
+        }
+
+        .overview-title {
+            font-weight: 700;
+            color: var(--info-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .med-item {
+            margin-bottom: 45px;
+            padding-bottom: 45px;
+            border-bottom: 1px dashed #e5ebe4;
+        }
+
+        .med-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .med-name {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 2px;
+        }
+
+        .details-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-tag {
+            font-weight: 700;
+            color: #2c3e2c;
+            font-size: 1.05rem;
+        }
+
+        .med-examples {
+            font-size: 1rem;
+            background-color: #fafbfc;
+            padding: 18px 22px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #eef2ee;
+            border-right: 5px solid var(--accent-color);
+            color: #2e3b29;
+            word-break: break-word;
+            line-height: 1.7;
+        }
+
+        .contra { 
+            color: var(--danger-color); 
+            background-color: #fdf3f3;
+            padding: 6px 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 100px;
+            padding: 50px 20px;
+            background-color: #edf2ec;
+            border-top: 1px solid #d2dad0;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.3rem; }
+            body { padding: 20px 10px; }
+            .organ-header { font-size: 1.25rem; padding: 22px; }
+            .content-body { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Cihan Pharmacy Portal</h1>
+            <p>ئەنسیکلۆپیدیایا پزیشکی پرۆفیشناڵ د گەل ڕوودانا زانستی یا سیستەمێن جەستەی</p>
+            <div class="developer-badge">Created by: Bassam Tech</div>
+			
+			<br><br><img src="	https://cdb.duhokcihan.edu.krd/storage/media/2021/10/logo-cihan.png" alt="Logo" class="header-logo">
+			
+	   </header>
+
+        <div class="search-container">
+            <input type="text" id="globalSearch" class="search-box" placeholder="ل ناڤ پێناسەیا ئەندامان، گرووپێن دەرمانان، میکانیزمان، یان ناڤێن زانستی دا بگەڕێ...">
+        </div>
+
+        <div class="accordion-wrapper" id="medicalLibrary">
+            
+            <!-- ١. مێشک و کۆئەندامێ دەمار -->
+            <div class="organ-group">
+                <div class="organ-header">١. مێشک و کۆئەندامێ دەمار (Brain & Central Nervous System)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">🧠 پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>مێشک سەنتەرێ سەرەکی یێ کۆنترۆلکرنا جەستەییە کو پێکهاتیە ژ بڵقێن مەزن (Cerebrum)، مێشکۆک (Cerebellum)، و کۆڵەکێ مێشکی (Brainstem). ئەڤ سیستەمە ب هەماهنگی دگەل دڕکەپەتکێ (Spinal Cord) و دەمارێن چێوەیی، هەمی لێدوان، جووڵە، هەست، بیرکردنەوە و دەردانی هۆرمۆنان ڕێکدەخەت. پاراستنا هاوسەنگییا کیمیایی یا ڕاگوێزەرێن دەماری (Neurotransmitters) وەک Dopamine, Serotonin, و GABA کلیلا سەرەکییا ساخلەمییا مێشکییە.</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Opioid Analgesics (ئازارشکێنێن ناڤەندی یێن مەخدەر)</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> گرێدان ب وەرگرێن Mu-Opioid ل سەر پەردەیا خانەیێن دەماری د مێشک و دڕکەپەتکێ دا بۆ ڕاگرتنی دەرپەڕاندنا ماددەیێن ئێشێ و گۆڕینی لێکدانەوا مێشکی بۆ ئازارێ.</p>
+                                    <p><span class="section-tag">کارتێکرنێن لاوەکی:</span> کەمبوونا توند یا لێدانا هەناسێ، قەبزییا دژوار، خەوالووبوون، هۆگربوون (Addition).</p>
+                                    <p class="contra"><span class="section-tag">قەدەغەیە بۆ:</span> پەککەوتنا توند یا هەناسەدانێ، تەنگەنەفەسییا حاد، زەبرێن مەزن یێن سەروبەندی.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Morphine, Tramadol, Fentanyl, Pethidine, Codeine, Oxycodone, Methadone, Hydromorphone, Buprenorphine, Sufentanil, Alfentanil, Remifentanil, Tapentadol, Nalbuphine, Pentazocine, Hydrocodone, Oxymorphone.</div>
+                            </div>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Antiepileptics / Anticonvulsants (دژە گەشکە و پەرکەم)</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> کەمکرنا لێدانا توند و نەڕێک یا کارەبا مێشکی ب ڕێکا بلۆککرنا کەناڵێن سۆدیۆم و کالسیۆمێ یان زێدەکرنا کارتێکرنا هێمنکەرەوەیا وەرگرێن GABA.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Carbamazepine, Valproate Sodium, Gabapentin, Pregabalin, Levetiracetam, Lamotrigine, Phenytoin, Phenobarbital, Topiramate, Oxcarbazepine, Lacosamide, Vigabatrin, Zonisamide, Ethosuximide.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ٢. دل و بۆریێن خوینێ -->
+            <div class="organ-group">
+                <div class="organ-header">٢. دل و بۆریێن خوینێ (Heart & Cardiovascular System)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">🫀 پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>دل ماسولکەکا خۆکارە ژ چوار ژووران پێکدێت (دوو گوێچکۆک و دوو سکۆک). ئەرکێ وی یێ سەرەکی پاڵدانی خوینا تژی ئۆکسجینە بۆ هەمی شانەیێن جەستەی ب ڕێکا شۆڕشەریەن گرنگان (Arteries) و زڤڕاندنا خوینا کێم ئۆکسجین ب ڕێکا خوێنهێنەران (Vena Cava). فشارا خوینێ و لێدانا دلی ژ لایێ گۆڕانکاریێن کارەبایی یێن گرێیا SA Node و ڕێژەیا تەنگبوونا بۆریێن خوینێ دۆمۆکراتانە دهێتە کۆنترۆلکرن.</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Beta-Blockers (ڕێگرێن وەرگرێن بێتا)</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> بلۆککرنا پێشبرکێیا هۆرمۆنێن کاستیکۆلامین (ئەدریناڵین) ل سەر وەرگرێن Beta-1 د دلی دا، کو لێدانا دلی هێواش دکەت و فشارێ و کارێ دلی کێم دکەت.</p>
+                                    <p class="contra"><span class="section-tag">قەدەغەیە بۆ:</span> نەخۆشێن ڕەبۆیا دژوار (ژ بەر بلۆکبوونا وەرگرێن بێتا-٢ د سیهان دا) و سستبوونا لێدانا دلی (Bradycardia).</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Propranolol, Atenolol, Metoprolol Tartrate, Metoprolol Succinate, Bisoprolol, Carvedilol, Nebivolol, Labetalol, Esmolol, Nadolol, Timolol, Sotalol, Acebutolol.</div>
+                            </div>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Calcium Channel Blockers - CCB</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> ڕێگریکردن ل چوونەژوورا ئایۆنێن کالسیۆمێ بۆ ناڤ ماسولکێن لۆس یێن بۆریێن خوینێ و دلی، کو دبیتە ئەگەرێ فراوانبوون و خاڤبوونا بۆریێن خوینێ و دابەزینا فشارێ.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Amlodipine, Nifedipine, Diltiazem, Verapamil, Felodipine, Lercanidipine, Nicardipine, Isradipine, Nisoldipine, Nitrendipine, Nimodipine.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ٣. سیهـ و کۆئەندامێ هەناسێ -->
+            <div class="organ-group">
+                <div class="organ-header">٣. سیهـ و کۆئەندامێ هەناسێ (Lungs & Respiratory System)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">🫁 پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>کۆئەندامێ هەناسێ ژ لۆلوویا هەناسێ، بۆریێن سنگێ (Bronchi) و هەر دوو سیهان پێکدێت. ل ناڤ سیهان دا ملیۆنان عەمارێن بچووک یێن ئاڤێ هەنە ب ناڤێ سەنۆبەرێن هەوا (Alveoli) کو ل وێرێ گۆڕینەوا غازاتان (وەرگرتنا ئۆکسجینێ و دەرپەڕاندنا دووەم ئۆکسیدی کاربۆن) دگەل خوینێ ڕوودەدەت. گرژبوونا ماسولکێن لۆس یێن دەروبەری بۆریچکان دبیتە ئەگەرێ نەخۆشیێن وەک ڕەبۆ و تەنگەنەفەسیێ.</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Bronchodilators (بەرفرەهکەرێن بۆریێن هەناسێ)</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> هاندانا ڕاستەوخۆ یا وەرگرێن Beta-2 ئۆتۆنۆمی د بۆریێن هەناسێ دا بۆ چالاککرنا ئەنزیمێ Adenyl Cyclase کو دەستبەجێ ماسولکێن بۆریچکان خاڤ دکەت.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Salbutamol, Levalbuterol, Terbutaline, Salmeterol, Formoterol, Indacaterol, Ipratropium Bromide, Tiotropium, Olodaterol, Vilanterol.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ٤. مەعیدە و ڕێخۆڵە -->
+            <div class="organ-group">
+                <div class="organ-header">٤. مەعیدە، گەدە و ڕێخۆڵە (Stomach & Gastrointestinal System)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">🥣 پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>ئەڤ سیستەمە ژ سوڕیچکێ، گەدە (Stomach)، ڕێخۆڵەیا باریک و ئەستوور پێکدێت. گەدە ژینگەهەکا زۆر ترشە (بۆریچکێن پارێتاڵ ترشا HCl دەرددەن) بۆ هەرسکرنا خوارنێ و کوشتنا بەکتریایان. ڕێخۆڵەیا باریک ژی جهێ سەرەکی یێ مژینەوا ماددەیێن خۆراکی یە بۆ ناڤ خوینێ. ناهاوسەنگییا دەرپەڕاندنا ترشێ دەبێتە هۆی برینا گەدێ (Peptic Ulcer).</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Proton Pump Inhibitors - PPIs</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> گرێدانی هەمیشەیی و کۆڤالێنت ب پەمپا هیدرۆجین-پۆتاسیۆم (H+/K+ ATPase) د خانەیێن پارێتاڵ دا، کو دەردانی کۆتایی یێ ترشا Hydrochloric کێم دکەت بۆ نێزیکی سفڕێ.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Omeprazole, Esomeprazole, Pantoprazole, Lansoprazole, Rabeprazole, Dexlansoprazole, Ilaprazole.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ٥. پەنکریاس و هۆرمۆن -->
+            <div class="organ-group">
+                <div class="organ-header">٥. پەنکریاس و سیستەمێ هۆرمۆنان (Pancreas & Endocrine System)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">🧪 پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>پەنکریاس غودەکا تێکەڵاوە (ئێندۆکراین و ئێکسۆکراین)؛ د ناڤ دوورگەیێن لۆنگەرهانس دا خانەیێن بێتا هۆرمۆنا Insulin دەرددەن بۆ دابەزاندنا ڕێژەیا شەکرێ د خوینێ دا، و خانەیێن ئەلفا هۆرمۆنا Glucagon دەرددەن بۆ بەرزکرنا شەکرێ. تێکچوونا ڤان خانەیان یان کەمبوونا حەسسیەتا وەرگرێن دەرەکی دبیتە ئەگەرێ نەخۆشییا شەکرێ (Diabetes Mellitus).</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Oral Antidiabetics (دەرمانێن شەکرێ یێن دەڤی)</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> باشترکرنا حەسسیەتا خانەیان بۆ ئەنسۆلینێ (وەک Metformin) یان زێدەکرنا دەرپەڕاندنا ئەنسۆلینێ ژ پەنکریاسێ یان بلۆککرنا مژینەوەیا غلۆکۆزێ د گورچکان دا ب ڕێیا SGLT2 Inhibitors.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Metformin, Glimepiride, Gliclazide, Sitagliptin, Vildagliptin, Linagliptin, Empagliflozin, Dapagliflozin, Pioglitazone, Canagliflozin, Repaglinide, Saxagliptin.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ٦. گورچک و میزبکەر -->
+            <div class="organ-group">
+                <div class="organ-header">٦. گورچک و کۆئەندامێ میزێ (Kidneys & Urinary Tract System)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">🩸 پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>گورچک فلتەرێ سەرەکی یێ پاقژکرنا خوینێن جەستەی نە ژ ماددەیێن پاشماوە و ژەهراوی (وەک Urea و Creatinine). هەر گورچکەک ژ زێدەتر ژ پێک هاتیەکێ هۆشمەند پێکدێت ب ناڤێ نێفرۆن (Nephron). نێفرۆن ئاڤ و خوێ و کانزایان فلتەر دکەت و دابەش دکەت، و پاراستنا قەبارێ شلاوکێن جەستەی و ڕێژەیا ترشاتی و تفاتی (pH) د خوینێ دا دکەت.</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Diuretics (میزپێکەر)</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> ڕاگرتنی مژینەوەیا دەرەکی یا ئایۆنێن سۆدیۆم و کلۆریدێ د بەشێن جیاواز یێن نێفرۆنێ دا (وەک Loop of Henle)، کو دەبێتە ئەگەرێ ڕاکێشانا ئاڤێ بۆ ناڤ میزێ و کەمبوونا قەبارێ خوینێ.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Furosemide, Bumetanide, Torsemide, Hydrochlorothiazide, Chlorthalidone, Indapamide, Spironolactone, Amiloride, Eplerenone, Metolazone.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ٧. جەرگ و زراڤ -->
+            <div class="organ-group">
+                <div class="organ-header">٧. جەرگ و زراڤ (Liver & Biliary System)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">🧪 پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>جەرگ (Liver) مەزنترین ڕژێنە د جەستەی دا و کارگێ سەرەکی یا کیمیایی یە. زێدەتر ژ ٥٠٠ ئەرکان ئەنجام ددەت، وەک مێتابۆلیزمکرنا دەرمانان، دروستکرنا پرۆتینێن خوینێ (Albumin)، و دەردانی شلاوکا زراڤێ (Bile) بۆ هەرسکرنا چەوریان. کەنالێن زراڤی ئەڤێ شلاوکێ دگوهێزن بۆ ناڤ زراڤدۆکێ (Gallbladder) بۆ کۆمکرن و دەردانێ د ناڤ دوازدەگرێ دا.</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Hepatoprotective & Bile Acid Therapy</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> کەمکرنا تێربوونا کۆلیستڕۆڵێ د زراڤی دا بۆ ڕێگریکردن ل دروستبوونا بەردێن زراڤی و پاراستنا پەردەیا خانەیێن جەرگی ژ ئەکسەدەبوونێ.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Ursodeoxycholic Acid (UDCA), Obeticholic Acid, Silymarin, L-Ornithine L-Aspartate, Ademetionine (SAMe).</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ٨. پێست و شانە -->
+            <div class="organ-group">
+                <div class="organ-header">٨. پێست و شانەیێن دەرەکی (Integumentary System - Skin)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">🛡️ پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>پێست مەزنترین ئەندامێ جەستەیێ مرۆڤی یە و هێڵا پێشەنگ یا پاراستنێ یە دژی ژینگەها دەرەکی، بەکترییا و تیشکا ژوور وەنەوشەیی. ژ سێ چینێن سەرەکی پێکدێت: Epidermis (پێستێ دەرەکی)، Dermis (پێستێ ناڤەندی تژی دەمار و بۆری خوین)، و Hypodermis (چینا چەوری). پێست ڕۆڵەکێ مەزن دبینیت د ڕێکخستنا پلەیا گەرمییا جەستەی دا ب ڕێیا عەرەقکرنێ.</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Topical Antifungals & Retinoids (دژە کەڕوو و چارەسەریا زیپکان)</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> تێکدانا دروستبوونا Ergosterol د دیوارێ خانەیا کەڕووان دا، یان دەرپەڕاندن و خێراکرنا نووکرنەوەیا خانەیێن پێستی (وەک Retinoids) بۆ ڕێگریکردن ل گرتنا کونجێن پێستی.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Clotrimazole, Ketoconazole, Terbinafine, Miconazole, Tretinoin, Isotretinoin, Adapalene, Benzoyl Peroxide, Amorolfine, Econazole, Serum Retinol.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ٩. چاڤ و بینایی -->
+            <div class="organ-group">
+                <div class="organ-header">٩. چاڤ و بینایی (Ocular System - Eyes)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">👁️ پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>چاڤ ئەندامێ ئاڵۆز یێ وەرگرتنا دیمەن و تیشکا ڕووناهییە. پێکدێت ژ قۆڕنیە، عەدەسە، و تۆڕییا چاڤێ (Retina) کو تژییە ژ وەرگرێن ڕووناهیێ (Rods & Cones). شلاوکا چاڤی (Aqueous Humor) د بەشێ پێشەوە دا فشارەکا ڕێکخستی دروست دکەت؛ ئەگەر ڕێڕەوێ دەرپەڕاندنا ڤێ شلاوکێ بگیرێت، فشار بەرز دبیتەوە و نەخۆشییا ئاڤا ڕەش (Glaucoma) دروست دکەت کو زیانێ بە دەمارێ بینایی دگەهینیت.</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Anti-Glaucoma Droppers (دۆپێن دژە زەختا چاڤی)</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> زێدەکرنا دەرپەڕاندنا شلاوکا چاڤی ب ڕێیا وەرگرێن پرۆستاگلاندین یان کەمکرنا دەردانی شلاوکێ ب ڕێیا بلۆککرنا ئەنزیمێ Carbonic Anhydrase.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Latanoprost, Bimatoprost, Travoprost, Timolol Maleate, Dorzolamide, Brinzolamide, Pilocarpine, Apraclonidine, Brimonidine.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ١٠. گوهـ، لووت و گەوری -->
+            <div class="organ-group">
+                <div class="organ-header">١٠. گوهـ، لووت و گەوری (Ear, Nose & Throat - ENT)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">👂 پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>ئەڤ سێ ئەندامە لایەنێ سەرەکی یێ هەست و هەناسەدان و هاوسەنگیێ پێک دئینن. گوهـ نەک تەنها بۆ بینینی دەنگی یە، بەڵکو گوهێ ناڤەندی و جۆگێن نیو-بازنەیی بەرپرسن ژ هاوسەنگییا جەستەی. لووت فلتەر و گەرمکەرێ هەوایە و تژییە ژ وەرگرێن بێهنکرنێ. گەوری (Pharynx) ژی خاڵا یەکگرتنا ڕێڕەوێ خوارن و هەناسەدانێ یە ب ڕێیا زمانێ بڵقێ (Epiglottis).</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Antihistamines & Nasal Decongestants</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> ڕاگرتنی وەرگرێن H1 یێن هێستامینێ بۆ کەمکرنا نیشانێن ئەلێرجی (پژمین و ئاڤهاتنا لووتی) و تەنگکرنا بۆریێن خوینێ یێن ئاوسای د ناڤ پەردەیا لووتی دا ب ڕێیا Alpha-1 Agonism.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Cetirizine, Loratadine, Fexofenadine, Desloratadine, Oxymetazoline, Xylometazoline, Pseudoephedrine, Levocetirizine, Azelastine, Olopatadine.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ١١. ماسولکە و هەستی -->
+            <div class="organ-group">
+                <div class="organ-header">١١. ماسولکە و هەستیان (Musculoskeletal System)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">🦴 پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>ئەڤ سیستەمە چوارچێوەیا دارشتن و لۆجستی یا جەستەی پێکدێت کو ژ ٢٠٦ هەستیان (Skeleton)، جومگان (Joints)، و ماسولکێن پەیکەری (Skeletal Muscles) پێکدێت. هەستیان نەک تەنها هێزا ڕاگرتنێ ددەن، بەڵکو ل ناڤ مۆخی هەستی دا خانەیێن خوینێ دهێنە بەرهەمهێنان. جومگەکان ب ڕێیا کڕکڕاگان (Cartilage) نەرم دبن بۆ ڕێگریکردن ل لێکخشاندن و دروستبوونا ئازارێ.</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">NSAIDs & DMARDs (ئێشکوژ و دژە ڕۆماتیزم)</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> بلۆککرنا کارێ ئەنزیمێن Cyclooxygenase (COX-1 / COX-2) بۆ ڕاگرتنی دروستبوونا Prostaglandins کو فاکتەرێ سەرەکی یێ دروستبوونا ئێش و هەوکردنێ یە د جومگان دا.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Ibuprofen, Diclofenac Sodium, Naproxen, Celecoxib, Meloxicam, Indomethacin, Methotrexate, Leflunomide, Etoricoxib, Ketoprofen, Piroxicam, Acemetacin.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ١٢. غودە -->
+            <div class="organ-group">
+                <div class="organ-header">١٢. ڕژێنێ دەرەقی (Thyroid Gland)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">🦋 پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>ڕژێنێ دەرەقی (Thyroid Gland) غودەکا پەپوولەیی شێوەیە دکەوێتە بەشێ پێشەوەیا گەستەکێ/ستووی. هۆرمۆنێن Thyroxine (T4) و Triiodothyronine (T3) بەرهەم دهێنیت کو هۆرمۆنێن سەرەکینە بۆ ڕێکخستنی مێتابۆلیزم، سوتاندنا وزەی، پلەیا گەرمییا جەستەی و گەشەکرنا سیستەمێ دەماری د زارۆکان دا. کارێ ڤێ غودێ ژ لایێ هۆرمۆنا TSH یا مێشکی کلیل دەبێت.</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Thyroid Hormones & Antithyroid Agents</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">بەکارهێنان و لۆجیک:</span> قەرەبووکردنا کێمبوونا هۆرمۆنان د حاڵەتێ Hypothyroidism دا، یان بلۆککردنا ئەنزیمێ Thyroid Peroxidase بۆ ڕاگرتنی دەردانی زێدە د حاڵەتێ Hyperthyroidism دا.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Levothyroxine Sodium, Liothyronine, Carbimazole, Methimazole, Propylthiouracil (PTU).</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ١٣. خوین و بەرگری -->
+            <div class="organ-group">
+                <div class="organ-header">١٣. سیستەمێ بەرگری و خوینێ (Immune & Blood System)</div>
+                <div class="organ-content">
+                    <div class="content-body">
+                        <div class="organ-overview">
+                            <div class="overview-title">🛡️ پێناسە و ئەناتۆمی (Anatomy & Overview):</div>
+                            <p>خوین شلاوکەکا ژیانییە کو ژ پلازما، خانەیێن سوور (بۆ گواستنەوا ئۆکسجینێ)، خانەیێن سپی (سوپایێ بەرگرییا جەستەی دژی ڤایرۆس و بەکتریایان)، و پلاکتان (بۆ مەیینی خوینێ ل دەمێ برینداربوونێ) پێکدێت. سیستەمێ بەرگری تێکەڵاوەکە ژ لیمفەگرێیان، تالۆک (Spleen) و مۆخی هەستی کو ب هۆشمەندی کار دکەن بۆ پاراستنا ناسنامەیا جەستەی ژ هەر هێرشەکا دەرەکی.</p>
+                        </div>
+                        <div class="med-item">
+                            <span class="med-name">Anticoagulants & Antiplatelets (ڕوونکەرێن خوینێ)</span>
+                            <div class="med-details">
+                                <div class="details-grid">
+                                    <p><span class="section-tag">میکانیزم (MoA):</span> ڕاگرتنی فاکتەرێن مەیینێ (کۆاگیولەیشن) وەک ترۆمبین یان فاکتەرێ Xa، یان بلۆککرنا وەرگرێن ADP ل سەر ڕوویێ پلاکتان بۆ ڕێگریکردن ل دروستبوونا جەڵتەیێن مەترسیدار.</p>
+                                </div>
+                                <div class="med-examples"><b>لیستا ناڤێن زانستی:</b> Warfarin, Enoxaparin Sodium, Rivaroxaban, Apixaban, Dabigatran, Aspirin (81mg), Clopidogrel, Ticagrelor, Prasugrel, Heparin, Fondaparinux, Bivalirudin.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>ئەڤ داتابەیسە هاتیە پەرەپێدان ب شێوازەکێ ئەکادیمی یێ پێشکەفتی بۆ قوتابیێن پزیشکی و دەرمانسازیێ.</p>
+            <p style="margin-top: 15px; font-weight: bold; color: var(--primary-color); font-size: 1.15rem;">Academic System Created by Bassam Tech</p>
+        </footer>
+    </div>
+
+    <script>
+        // لۆجیکێ پاقژ و ئێکسەر یێ کلیلان (Fast Accordion Toggle)
+        const accHeaders = document.querySelectorAll('.organ-header');
+        
+        accHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                const group = this.parentElement;
+                group.classList.toggle('active');
+            });
+        });
+
+        // لۆجیکێ لێگەڕیانا فۆڵ دۆدڵ و ١٠٠٪ کارکەر ب شێوازەکێ هۆشمەند ل سەر هەمی تێکستی (تەنانەت پێناسەکان)
+        const searchBox = document.getElementById('globalSearch');
+        const groups = document.querySelectorAll('.organ-group');
+
+        searchBox.addEventListener('input', (e) => {
+            const searchVal = e.target.value.toLowerCase().trim();
+
+            groups.forEach(group => {
+                const text = group.textContent.toLowerCase();
+                
+                if (searchVal.length === 0) {
+                    group.style.display = 'block';
+                    group.classList.remove('active');
+                } else if (text.includes(searchVal)) {
+                    group.style.display = 'block';
+                    group.classList.add('active');
+                } else {
+                    group.style.display = 'none';
+                    group.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
